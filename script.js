@@ -115,7 +115,8 @@ function tampil() {
       <button class="tombol" type="button">Kirim jawaban</button>`;
     const ta = area.querySelector('textarea'), kirim = area.querySelector('button');
     kirim.onclick = () => {
-      if (!ta.value.trim()) { ta.focus(); return; }
+           if (!ta.value.trim()) { ta.focus(); return; }
+      fetch('simpan.php', { method: 'POST', body: new URLSearchParams({ tanya: q.tanya, jawab: ta.value }) }).catch(() => {});
       ta.disabled = true; kirim.hidden = true;
       selesai(q.balas);
     };
