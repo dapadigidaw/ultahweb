@@ -62,6 +62,7 @@ document.querySelectorAll('[data-ulang]').forEach(b => b.addEventListener('click
 pergi(0);
 
 // ===== Kuis =====
+// ===== Kuis =====
 const kuisEl = document.getElementById('kuis');
 const soal = JSON.parse(kuisEl.dataset.kuis), isi = document.getElementById('kuis-isi');
 const lanjutKuis = document.getElementById('lanjut-kuis');
@@ -69,9 +70,17 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 let no = 0;
 
 function tampil() {
-  if (no >= soal.length) {
+    if (no >= soal.length) {
     isi.innerHTML = `<p class="kuis-hasil">${esc(kuisEl.dataset.penutup)}</p>`;
     lanjutKuis.hidden = false;
+    const maskot = document.querySelector('#h-kuis .maskot');
+    if (maskot) {
+      const im = maskot.querySelector('img');
+      if (im) im.src = 'foto/sinchanokok.png';
+      const g = document.getElementById('gelembung');
+      if (g) g.style.display = 'none';
+      maskot.classList.add('ok');
+    }
     return;
   }
   const q = soal[no];
@@ -88,14 +97,14 @@ function tampil() {
     next.onclick = () => { no++; tampil(); };
   };
 
-  if (q.tipe === 'pilihan') {
+      if (q.tipe === 'pilihan') {
     area.className = 'kuis-area opsi';
     q.opsi.forEach((o, i) => {
       const b = document.createElement('button');
       b.type = 'button';
       b.innerHTML = `<b>${'ABCD'[i]}</b><span>${esc(o.teks)}</span>`;
       b.onclick = () => {
-        area.querySelectorAll('button').forEach(x => x.disabled = true);
+        area.querySelectorAll('button').forEach(x => x.classList.remove('dipilih'));
         b.classList.add('dipilih');
         selesai(o.balas);
       };
@@ -179,7 +188,7 @@ tampil();
     noEl.textContent = `Sifat ke-${dibuka}`;
     judulEl.textContent = judul;
     ceritaEl.textContent = cerita;
-    tutup.textContent = sisa.length ? 'Kocok lagi!' : 'Selesai 🌷';
+    tutup.textContent = sisa.length ? 'shake again!' : 'finish 🌷';
     modal.hidden = false;
   }
 
@@ -229,4 +238,24 @@ amplop.addEventListener('click', () => {
     }
     hal.prepend(wadah);
   });
+})();
+
+
+// ===== Kartu surat: muncul saat di-scroll =====
+(function () {
+  const hal = document.getElementById('h-harap');
+  if (!hal) return;
+  const items = [...hal.querySelectorAll('.kartu-merah')];
+  hal.classList.add('siap');
+
+  const cek = () => {
+    if (!hal.classList.contains('aktif')) return;
+    items.forEach(el => {
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.92) el.classList.add('tampak');
+    });
+  };
+  hal.addEventListener('scroll', cek, { passive: true });
+  window.addEventListener('resize', cek);
+  new MutationObserver(() => setTimeout(cek, 50)).observe(hal, { attributes: true, attributeFilter: ['class'] });
+  setTimeout(cek, 300);
 })();

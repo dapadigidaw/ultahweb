@@ -1,7 +1,7 @@
 <?php
 $c = require __DIR__ . '/config.php';
 $e = fn($s) => htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8');
-$surat = str_replace('{nama}', $c['nama'], $c['surat']);
+$surat = str_replace(['{nama}', '{dari}'], [$c['nama'], $c['dari']], $c['surat'] ?? '');
 $ada_musik = !empty($c['musik']) && file_exists(__DIR__ . '/' . $c['musik']);
 $judul_intro = $c['judul_intro'] ?? 'hbd jeyek';
 $pesan_hero = str_replace('{nama}', $c['nama'], $c['pesan_hero'] ?? "Halo {nama},\nselamat ulang tahun!");
@@ -33,6 +33,7 @@ natcasesort($foto);
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Untuk <?= $e($c['nama']) ?></title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Nunito:wght@400;600&family=Caveat:wght@600&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Nunito:wght@400;600&family=Caveat:wght@600&family=Quicksand:wght@600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=<?= filemtime(__DIR__ . '/style.css') ?>">
 </head>
 <body>
@@ -92,13 +93,14 @@ natcasesort($foto);
 </section>
 
 <!-- HALAMAN 5: botol sifat -->
+<!-- HALAMAN 5: botol sifat -->
 <section class="halaman" id="h-sifat">
   <div class="isi tengah" id="sifat" data-sifat="<?= $e(json_encode($c['sifat'], JSON_UNESCAPED_UNICODE)) ?>">
-    <h2 class="judul-botol"><em><?= count($c['sifat']) ?></em> hal tentang kamu <small>menurut aku ♡</small></h2>
+    <h2 class="judul-botol"><em><?= count($c['sifat']) ?></em> little things about cipap <small>♡</small></h2>
     <p class="hitung"><span id="terbuka">0</span> dari <?= count($c['sifat']) ?> sudah keluar</p>
 
     <div class="botol-area">
-      <button class="botol" id="botol" type="button" aria-label="Kocok botol">
+      <button class="botol" id="botol" type="button" aria-label="Shake the bottle">
         <span class="tutup"></span>
         <span class="leher"></span>
         <span class="badan"></span>
@@ -110,8 +112,8 @@ natcasesort($foto);
       <?php endif; ?>
     </div>
 
-    <button class="tombol-kocok" id="tombol-kocok" type="button">Kocok botolnya!</button>
-    <p id="selesai" hidden>Semua udah keluar 🌷</p>
+    <button class="tombol-kocok" id="tombol-kocok" type="button">shake it!</button>
+    <p id="selesai" hidden>finish :B</p>
   </div>
 
   <div class="modal" id="modal-sifat" hidden>
@@ -120,7 +122,7 @@ natcasesort($foto);
       <p class="no-sifat" id="no-sifat"></p>
       <h3 id="judul-sifat"></h3>
       <p class="cerita-sifat" id="cerita-sifat"></p>
-      <button class="tombol-kocok kecil" type="button" id="tutup-sifat">Kocok lagi!</button>
+      <button class="tombol-kocok kecil" type="button" id="tutup-sifat">shake again!</button>
     </div>
   </div>
 
@@ -144,36 +146,24 @@ natcasesort($foto);
 </section>
 
 <!-- HALAMAN 7: 3 kartu ucapan -->
+<!-- HALAMAN 7: kartu surat merah -->
 <section class="halaman" id="h-harap">
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <filter id="sobek" x="-5%" y="-5%" width="110%" height="110%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="4"/>
-      <feDisplacementMap in="SourceGraphic" scale="16"/>
-    </filter>
-  </svg>
-  <div class="kc-bungkus">
-    <p class="kc-turun">scroll ke bawah ↓</p>
-    <div class="kc-kartu">
-      <div class="kc-teks kc-1">
-        <h2><?= $e($c['ucapan_judul'] ?? 'Selamat ulang tahun!') ?></h2>
-        <?php foreach (($c['ucapan'] ?? []) as $p): ?>
-          <p><?= nl2br($e(str_replace('{nama}', $c['nama'], $p))) ?></p>
+  <?php $ganti = fn($s) => str_replace(['{nama}', '{dari}'], [$c['nama'], $c['dari']], (string)$s); ?>
+  <div class="isi">
+    <p class="turun">scroll ke bawah ↓</p>
+
+    <?php foreach (($c['surat_kartu'] ?? []) as $k): ?>
+    <article class="kartu-merah baris">
+      <?php if (!empty($k['judul'])): ?><h2><?= $e($ganti($k['judul'])) ?></h2><?php endif; ?>
+      <?php if (!empty($k['sapaan'])): ?><p class="sapaan"><?= $e($ganti($k['sapaan'])) ?></p><?php endif; ?>
+      <div class="isi-surat">
+        <?php foreach (($k['isi'] ?? []) as $i => $p): ?>
+        <p style="--i:<?= $i ?>"><?= nl2br($e($ganti($p))) ?></p>
         <?php endforeach; ?>
       </div>
-
-      <div class="kc-teks kc-2">
-        <h2><?= $e($c['doa_judul'] ?? 'Doaku untukmu') ?></h2>
-        <?php foreach (($c['doa'] ?? []) as $p): ?>
-          <p><?= nl2br($e($p)) ?></p>
-        <?php endforeach; ?>
-      </div>
-
-      <div class="kc-teks kc-3">
-        <h2><?= $e($c['terimakasih_judul'] ?? 'Terima kasih') ?></h2>
-        <p><?= nl2br($e($c['terimakasih'] ?? '')) ?></p>
-        <p class="kc-ttd">dari, <?= $e($c['dari']) ?> <span class="kc-hati">♥</span></p>
-      </div>
-    </div>
+      <?php if (!empty($k['penutup'])): ?><p class="penutup-surat"><?= nl2br($e($ganti($k['penutup']))) ?></p><?php endif; ?>
+    </article>
+    <?php endforeach; ?>
   </div>
   <div class="aksi"><button class="tombol" type="button" data-lanjut>Selanjutnya</button></div>
 </section>
@@ -200,6 +190,7 @@ natcasesort($foto);
   </div>
   <div class="aksi"><button class="tombol" type="button" data-ulang>ulang lagi dongg</button></div>
 </section>
+
 <script src="script.js?v=<?= filemtime(__DIR__ . '/script.js') ?>"></script>
 </body>
 </html>

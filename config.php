@@ -30,7 +30,7 @@ return [
      'tanya' => 'harapan kamu buat diri kamu di umur 20 ini?',
      'balas' => 'aamiin, semoga semua harapan kamu dapat segera tercapai ya aamiin'],
   ],
-  'kuis_penutup' => 'makasih udah mau jawab semuanya, sekarang lanjut ya!',
+  'kuis_penutup' => 'W0w makasih udah jawab boskuuu, gass lanjuttt!',
 
   'sifat' => [ // 20 kartu: [judul depan, cerita belakang]
     ['lucu', 'cipap orangnya lucu banget, tapi setiap aku bilang lucu pasti gapercaya, padahal buset kamu itu gemas banget boss, apalagi kalo udah menjadi orang yang sok galak, tapi kamu gemas tiap hari sih emang, p infokan cara menjadi gemas.'],
@@ -53,8 +53,8 @@ return [
     ['ini yang ga disukai', 'kamu gasuka duren, gasuka kulit ayam, gasuka ketenangannya diganggu, gasuka kopi, gasuka biawak, gasuka tokek, gasuka dimarahin pas lagi ga mood, gasuka kalo aku berkata aneh-aneh HEHEHE :b.'],
     ['cipap <3 bobo', 'cipap suka bobo, cipap sama bobo pasti kaya se bestie itu, bisa dibilang belahan jiwa lah ya, bobo teruss kaya beruang :b.'],
     ['me time', 'cipap suka me time, katanya kalo me time itu seru dan biasanya kalo me time nugas tu, aduh cocok banget emang cewe selucu kamu me time, jadi kaya orang serius gitu :b.'],
-    ['senja', 'kamu suka banget sama senja, memang keren sih senja, awal kita deket juga membahas senja asoy, makasih ya senja karna udah kenalin cipap hohoho, semoga langit senja selalu menerangi solo, biar harinya cipap indah teruzz!.'],
-    ['jago prepare', 'cipap orangnya tertata sih menurutt aku, segala sesuatu yang mau dilakukan sudah disiapkan dari jauh hari, kayaa menurutt aku keren ajaaa, apa yang mau dilakukan besok udah disiapin hari ini, yaahh itu kereen.'],
+    ['senja', 'kamu suka banget sama senja, memang keren sih senja, awal kita deket juga membahas senja asoy, makasih ya senja karna sudah kenalin cipap hohoho, semoga langit senja selalu menerangi solo, biar harinya cipap indah teruzz!.'],
+    ['jago prepare', 'cipap orangnya tertata sih menurutt aku, segala sesuatu yang mau dilakukan sudah disiapkan dari jauh hari, kayaa menurutt aku keren ajaaa, apa yang mau dilakukan besok sudah disiapin hari ini, yaahh itu kereen.'],
   ],
 
   'kenangan' => [ // [file di folder foto/, caption]
@@ -65,32 +65,44 @@ return [
     ['foto/foto5.jpg', ''],
   ],
 
-  // Surat (halaman "Ada surat buat kamu")
-  'surat' => "cipap, selamat ulang tahun yaaa, aku seneng bisa kenal kamu, aku seneng bisa selalu ada di hari-hari yang kamu lewatin, aku seneng bisa selalu tau semua cerita kamu, aku seneng bisa kamu percaya, cipap sekalipun pada akhirnya kita emang dua orang yang gak tau ujungnya gimana, aku mau kamu tau, kalo aku beneran sepeduli dan semau itu sama kamu, walau nanti ujungnya kita ternyata emang ga akan pernah jadi kita selamanya, yang kamu harus tau kalo aku seneng bisa kenal kamu, walau kata memulai nantinya mungkin gak akan ada, tapi setidaknya gelar pernah mengenal dan ada di hidup kamu, selalu menjadi kebangggan aku tiap aku inget kamu, jangan lupaiin aku yaa cipap! :'D",
 
-  // Kartu 1: selamat ulang tahun
-  'ucapan_judul' => 'CAMAT ULTAH!',
-  'ucapan' => [
-    "selamat ulang tahun cipapp, selamaat bertambah usia, selamat menjalani kehidupan yang semakin serius, selamat bergabung sama genk akuu, genk anak 20an :BB
-      semoga cipaap sehat selalu, bahagia selalu, selalu dikelilingi sama orang-orang baik di mana pun cipap berada, semoga kehidupan yang mungkin makin serius kedepannya selalu bawa cipap ke arah yang bener dan lebih baik lagi dari sebelum nya.
-      semoga kamu semakin kuat, semakin tangguh untuk menjalani apa yang terjadi di depan sana tapi aku selalu berharap yang terjadi kedepannya selalu membawa manfaat yang baik dan kebahagiaan yang luar biasa buat kehidupan kamu yaaa :D.
-    semoga gak ada lagi hal-hal yang buat kamu sedih banget kedepannya, semoga cipapp bisa selalu survive kehidupan di perkuliahan ya, semoga rasa semangat gak akan pernah hilang dari hidup kamu untuk menjalani apapun itu, semoga perasaan jenuh dan sedih tiba-tiba itu gak akan lama nempel di kamu, soalnya kamu lebih lucu menajdi manusia yang selalu excited dan bahagia :D
-    semoga apapun yang cipap cita-citakan semuanya dapat segera terwujud yaa, semoga apapun yang hilang dari kamu bisa dapat kamu ikhlaskan dan semoga yang hilang bisa bawa hikmah dan pelajaran yang berharga untuk hidup kedepannya yaa, semoga cipap dapat selalu membanggakan orang tua cipap, semoga ketenangan bisa selalu ada di jiwa dan pikiran kamu yaa, akuu berharap banget kamu selalu mendapatkan ketenangan dan kedamaian setiap harinya, biar hari-hari dijalanin nya dengan santai ajaa dan damai ajaa :b",
-  ],
 
-  // Kartu 2: doa
-  'doa_judul' => 'Harapan aku buat kamu kedepan',
-  'doa' => [
-    "aku berharap kamu selalu merasa seneng di manapun itu, meskipun aku ga pernah ada di sisi kamu, tapi percaya lah kalo aku orang yang paling bahagia kalo tau kamu selalu seneng.
-    aku selalu berharap gak akan pernah ada manusia yang tega untuk jahat sama kamu, gak akan ada manusia yang berani nyakitin kamu, gak akan ada manusia di luar sana yang merusak ketenangan kamu, karna kamu ga akan pernah pantes buat dapetin itu.
-    aku berharap kamu bisa selalu mengeskplore kehidupan kamu lebih jauh tanpa hambatan apapun, aku berharap kamu selalu punya keberanian untuk mencoba semua hal baru yang ada di dunia ini, aku berharap bertambah nya usia kamu semakin bertambah juga rasa bersyukur kamu atas semua yang udah kamu miliki sampe saat ini.
-    aku berharap cipap terus tumbuh menjadi orang yang baik, menjadi orang yang tenang, menjadi orang yang bisa selalu mengandalkan dirinya sendiri untuk apapun itu, karna ya pada akhirnya kita tau kalo kita cuma punya diri sendiri kan yaa? :( eh tapi kayanya kamu pengecualian deh, kan kamu ada aku :> hihu.
-    terakhir, aku berharap main roblox nya dikurangin :C",
-  ],
-
-  // Kartu 3: terima kasih
-  'terimakasih_judul' => 'selanjutnya kita ke bagian terima kasih ya :b',
-  'terimakasih' => "terima kasih sudah ada di dunia ini cipap, terima kasih sudah bertahan sejauh ini, terima kasih untuk semua kebaikan yang kamu taruh di kehidupan semua orang, terima kasih sudah selalu baik sama dirimu sendiri, terima kasih sudah menjalani hari dengan baik selama bertahun-tahun ini, terima kasih karna kamu ga nyakitin diri kamu sendiri untuk apa yang udah terjadi, terima kasih sudah tumbuh menjadi anak yang baik yaa,
+  'surat_kartu' => [
+    [
+      'judul'   => 'Selamat ulang tahun cipap!',
+      'isi'     => [
+        "selamaat bertambah usia, selamat menjalani kehidupan yang semakin serius, selamat bergabung sama genk akuu, genk anak 20an :BB
+semoga cipaap sehat selalu, bahagia selalu, selalu dikelilingi sama orang-orang baik di mana pun cipap berada, semoga kehidupan yang mungkin makin serius kedepannya selalu bawa cipap ke arah yang bener dan lebih baik lagi dari sebelum nya.
+semoga kamu semakin kuat, semakin tangguh untuk menjalani apa yang terjadi di depan sana tapi aku selalu berharap yang terjadi kedepannya selalu membawa manfaat yang baik dan kebahagiaan yang luar biasa buat kehidupan kamu yaaa :D.
+semoga gak ada lagi hal-hal yang buat kamu sedih banget kedepannya, semoga cipapp bisa selalu survive kehidupan di perkuliahan ya, semoga rasa semangat gak akan pernah hilang dari hidup kamu untuk menjalani apapun itu, semoga perasaan jenuh dan sedih tiba-tiba itu gak akan lama nempel di kamu, soalnya kamu lebih lucu menajdi manusia yang selalu excited dan bahagia :D
+semoga apapun yang cipap cita-citakan semuanya dapat segera terwujud yaa, semoga apapun yang hilang dari kamu bisa dapat kamu ikhlaskan dan semoga yang hilang bisa bawa hikmah dan pelajaran yang berharga untuk hidup kedepannya yaa, semoga cipap dapat selalu membanggakan orang tua cipap, semoga ketenangan bisa selalu ada di jiwa dan pikiran kamu yaa, akuu berharap banget kamu selalu mendapatkan ketenangan dan kedamaian setiap harinya, biar hari-hari dijalanin nya dengan santai dan damai ajaa :b",
+      ],
+      'penutup' => " aamiin ",
+    ],
+    [
+      'judul'   => 'Harapan aku buat kamu kedepan',
+      'sapaan'  => '',
+      'isi'     => [
+        "aku berharap kamu selalu merasa senang di manapun itu, meskipun aku ga pernah ada di sisi kamu, tapi percaya lah kalo aku orang yang paling bahagia kalo tau setiap harinya kamu menjalani kehidupan dengan baik dan penuh rasa senang.
+aku selalu berharap gak akan pernah ada manusia yang tega untuk jahat sama kamu, gak akan ada manusia yang berani nyakitin kamu, gak akan ada manusia di luar sana yang merusak ketenangan kamu, karna kamu ga akan pernah pantes buat dapetin itu.
+aku berharap kamu bisa selalu mengeskplore kehidupan kamu lebih jauh tanpa hambatan apapun, aku berharap kamu selalu punya keberanian untuk mencoba semua hal baru yang ada di dunia ini, aku berharap bertambah nya usia kamu semakin bertambah juga rasa bersyukur kamu atas semua yang udah kamu miliki sampe saat ini.
+aku berharap cipap terus tumbuh menjadi orang yang baik, menjadi orang yang tenang, menjadi orang yang bisa selalu mengandalkan dirinya sendiri untuk apapun itu, karna ya pada akhirnya kita tau kalo kita cuma punya diri sendiri kan yaa? :( eh tapi kayanya kamu pengecualian deh, kan kamu ada aku :> hihu.
+terakhir, aku berharap main roblox nya dikurangin :C",
+      ],
+      'penutup' => '',
+    ],
+    [
+      'judul'   => 'Terima kasih cipap',
+      'sapaan'  => '',
+      'isi'     => [
+        "terima kasih sudah ada di dunia ini cipap, terima kasih sudah bertahan sejauh ini, terima kasih untuk semua kebaikan yang kamu taruh di kehidupan semua orang, terima kasih sudah selalu baik sama dirimu sendiri, terima kasih sudah menjalani hari dengan baik selama bertahun-tahun ini, terima kasih karna kamu ga nyakitin diri kamu sendiri untuk apa yang udah terjadi, terima kasih sudah tumbuh menjadi anak yang baik yaa,
    terima kasih karna sudah selalu menjadi manusia yang pengertian buat aku ataupun orang lain, terima kasih untuk semua kata-kata penenang kamu disaat aku emang lagi butuh itu, terima kasih udah menjadi manusia yang paling menenangkan buat aku, terima kasih sudah mau memberikan rasa sabar kamu buat aku, terima kasih karna ga menutut aku apapun itu, terima kasih sudah selalu baik sama aku, terima kasih banget untuk segala bentuk perhatian kamu selama ini,
     maafin aku kalo masih menjadi manusia yang menyebalkan di hidup kamu yaa, terima kasih banyak cipap untuk semuanya, untuk semua perhatiaan, pengertian, kepercayaan, dan selalu ada buat aku.",
-];
+      ],
+      'penutup' => "\n{dari}",
+    ],
+  ],
+
+  // Surat (halaman "surat keseriusan")
+  'surat' => "cipap, selamat ulang tahun yaaa, aku seneng bisa kenal kamu, aku seneng bisa selalu ada di hari-hari yang kamu lewatin, aku seneng bisa selalu tau semua cerita kamu, aku seneng bisa kamu percaya, cipap sekalipun pada akhirnya kita emang dua orang yang gak tau ujungnya gimana, aku mau kamu tau, kalo aku beneran sepeduli dan semau itu sama kamu, walau nanti ujungnya kita ternyata emang ga akan pernah jadi kita selamanya, yang kamu harus tau kalo aku seneng bisa kenal kamu, walau kata memulai nantinya mungkin gak akan ada, tapi setidaknya gelar pernah mengenal dan ada di hidup kamu, selalu menjadi kebangggan aku tiap aku inget kamu, jangan lupaiin aku yaa cipap! :'D",
+  ];
